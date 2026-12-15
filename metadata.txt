@@ -1,0 +1,25 @@
+[general]
+name=GTWR
+qgisMinimumVersion=3.22
+description=Geographically and Temporally Weighted Regression (GTWR) as a QGIS Processing algorithm.
+    Requirements and restrictions: a point layer in a projected CRS, one numeric
+    explanatory variable, a numeric time field, a Gaussian fixed kernel and full
+    distance matrices (small to medium datasets). No external dependencies.
+version=0.1.0
+author=scourge-s
+email=scourge-s@users.noreply.github.com
+about=This plugin adds a Geographically and Temporally Weighted Regression (GTWR) algorithm to the QGIS Processing Toolbox. GTWR extends GWR by adding a temporal kernel, so every observation gets its own regression coefficients depending on both spatial and temporal proximity. Unlike the GWR and MGWR plugins already in the repository, which work on a single time cross-section, GTWR shows how the effect of a variable changes from year to year as well as from place to place. Unlike hot spot, Gi-star or LISA tools, it estimates local regression coefficients rather than clusters of high or low values.
+    Usage: open the Processing Toolbox, search for GTWR, choose the input point layer, the dependent variable, one independent variable and a numeric time field (for example a year), then run. Bandwidths are found by leave-one-out cross validation by default, or can be entered manually. The output is a point layer with local coefficients (gtwr_b0, gtwr_b1), approximate t values, local R squared, fitted values, residuals and the weight sum, styled automatically by the local slope, plus a CSV report. A small sample dataset (sample_data.csv) is included for testing.
+    Method: the weight is a Gaussian spatial kernel multiplied by a Gaussian temporal kernel, and coefficients come from weighted least squares at each observation. Restrictions in 0.1.0: one explanatory variable, fixed Gaussian kernels, full n x n distance matrices, approximate t values (not the GWR hat-matrix standard errors), projected CRS recommended, numeric time field. Only numpy is used, which is bundled with QGIS: no external dependencies, no pip or subprocess calls and no network access.
+    Reference: Fotheringham, Crespo and Yao (2015), Geographically and Temporally Weighted Regression, Geographical Analysis 47(4): 431-452, doi 10.1111/gean.12071.
+changelog=
+    0.1.0 - First release: single explanatory variable, Gaussian kernel, CV or manual bandwidth, coefficient map and CSV report.
+tags=gtwr,gwr,spatial statistics,regression,spatiotemporal,processing
+category=Vector
+experimental=True
+deprecated=False
+icon=icon.png
+hasProcessingProvider=True
+homepage=https://github.com/scourge-s/gtwr-qgis#readme
+repository=https://github.com/scourge-s/gtwr-qgis
+tracker=https://github.com/scourge-s/gtwr-qgis/issues
